@@ -112,6 +112,8 @@ class _MyEventsTabState extends State<MyEventsTab> {
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<String>(
                                   value: _filter,
+                                  isDense: true, // compact pill instead of a 48px-tall control
+                                  borderRadius: BorderRadius.circular(12),
                                   dropdownColor: Theme.of(context).colorScheme.surface,
                                   icon: const Icon(Icons.keyboard_arrow_down_rounded, color: ZynkColors.primary, size: 18),
                                   style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 13, fontWeight: FontWeight.w600),

@@ -13,6 +13,7 @@ import 'package:zynkup/features/events/screens/create_event_screen.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:zynkup/core/widgets/zynk_skeleton.dart';
 import 'package:zynkup/core/widgets/zynk_empty_state.dart';
+import 'package:zynkup/core/widgets/scroll_arrows.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -334,6 +335,8 @@ class _HomeTabState extends State<HomeTab> {
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton<String>(
                           value: _filter,
+                          isDense: true, // compact pill instead of a 48px-tall control
+                          borderRadius: BorderRadius.circular(12),
                           dropdownColor: Theme.of(context).colorScheme.surface,
                           icon: const Icon(Icons.keyboard_arrow_down_rounded, color: ZynkColors.primary, size: 18),
                           style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 13, fontWeight: FontWeight.w600),
@@ -762,11 +765,12 @@ class _ClubsSection extends StatelessWidget {
             ),
           )
         else
-          SizedBox(
+          ScrollArrows(
             height: 155,
-            child: ListView.builder(
+            builder: (context, controller) => ListView.builder(
+              controller: controller,
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: ZynkLayout.gutter(context) - 4),
               itemCount: clubs.length,
               itemBuilder: (context, index) {
                 final club = clubs[index] as Map<String, dynamic>;
@@ -805,7 +809,8 @@ class _ClubsSection extends StatelessWidget {
                       if (res == true) onRefresh();
                     },
                     child: Container(
-                      width: 140,
+                      // Wider on big screens so club names aren't cut off.
+                      width: ZynkLayout.isCompact(context) ? 140 : 200,
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -929,9 +934,10 @@ class _PastEventsSection extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(
+        ScrollArrows(
           height: 180,
-          child: ListView.separated(
+          builder: (context, controller) => ListView.separated(
+            controller: controller,
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: ZynkLayout.gutter(context)),
             itemCount: displayedEvents.length,

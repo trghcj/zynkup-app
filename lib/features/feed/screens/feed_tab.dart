@@ -504,6 +504,8 @@ class _FeedTabState extends State<FeedTab> {
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<String>(
                             value: _filter,
+                            isDense: true, // compact pill instead of a 48px-tall control
+                            borderRadius: BorderRadius.circular(12),
                             dropdownColor: Theme.of(context).colorScheme.surface,
                             icon: const Icon(
                               Icons.keyboard_arrow_down_rounded,
@@ -1560,12 +1562,26 @@ class FeedPostCard extends StatelessWidget {
                   ),
                 );
               },
-              child: CachedNetworkImage(
-                imageUrl: imageUrl,
-                height: 240,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
+              // Phones keep the 240px crop. Wider screens show the photo at its
+              // natural shape (up to 520px tall) instead of a thin strip that
+              // cut people's heads off; any crop is biased towards the top.
+              child: compact
+                  ? CachedNetworkImage(
+                      imageUrl: imageUrl,
+                      height: 240,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    )
+                  : ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 520),
+                      child: CachedNetworkImage(
+                        imageUrl: imageUrl,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        alignment: const Alignment(0, -0.5),
+                        placeholder: (_, __) => const SizedBox(height: 320),
+                      ),
+                    ),
             ),
 
           // Text Content (skipped for poll-only posts so no empty gap remains)

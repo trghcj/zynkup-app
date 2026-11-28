@@ -441,6 +441,10 @@ class AppTheme {
         onPrimary: ZynkColors.darkSurface,
         onSurface: ZynkColors.lightText,
         onSecondary: Colors.white,
+        // Without these Flutter falls back to the near-black text colour, which
+        // gave every card, pill and divider a hard black border in light mode.
+        outlineVariant: ZynkColors.lightBorder,
+        outline: Color(0xFFCBD0D8),
       ),
       scaffoldBackgroundColor: ZynkColors.lightBg,
       appBarTheme: _appBar(false),

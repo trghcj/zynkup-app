@@ -131,7 +131,11 @@ class _EventCardWidgetState extends State<EventCardWidget> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Row(
+                    // Fixed height so cards with attendees (24px avatars) and
+                    // without ("Be the first to join") line up in a grid.
+                    SizedBox(
+                      height: 24,
+                      child: Row(
                       children: [
                         // Dynamic Avatar Stack for energy
                         if (joined > 0)
@@ -197,6 +201,7 @@ class _EventCardWidgetState extends State<EventCardWidget> {
                           ),
                         ),
                       ],
+                    ),
                     ),
                   ],
                 ),

@@ -606,11 +606,27 @@ class _ProfileScreenState extends State<ProfileScreen>
                 unselectedLabelColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45),
                 dividerColor: Theme.of(context).colorScheme.outlineVariant,
                 onTap: (index) => setState(() {}),
-                tabs: const [
-                  Tab(icon: Icon(Icons.dashboard_rounded, size: 22)),
-                  Tab(icon: Icon(Icons.history_rounded, size: 22)),
-                  Tab(icon: Icon(Icons.workspace_premium_rounded, size: 22)),
-                  Tab(icon: Icon(Icons.bookmark_rounded, size: 22)),
+                // Icons only on phones; wide screens have room for labels,
+                // which makes the four tabs self-explanatory.
+                tabs: [
+                  for (final (icon, label) in const [
+                    (Icons.dashboard_rounded, 'Overview'),
+                    (Icons.history_rounded, 'Activity'),
+                    (Icons.workspace_premium_rounded, 'Badges'),
+                    (Icons.bookmark_rounded, 'Saved'),
+                  ])
+                    ZynkLayout.isCompact(context)
+                        ? Tab(icon: Icon(icon, size: 22))
+                        : Tab(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(icon, size: 20),
+                                const SizedBox(width: 8),
+                                Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                              ],
+                            ),
+                          ),
                 ],
               ),
             ),
