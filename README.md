@@ -14,12 +14,14 @@ ZynkUp is a campus event and community platform for college students. Students d
 
 ## Download (Android)
 
-| Architecture | Devices | Download |
-| :--- | :--- | :--- |
-| ARM64-v8a (recommended) | Most modern Android phones and tablets | [zynkup-arm64-v8a-release.apk](release/zynkup-arm64-v8a-release.apk) |
-| ARMEABI-v7a | Older 32-bit Android devices | [zynkup-armeabi-v7a-release.apk](release/zynkup-armeabi-v7a-release.apk) |
-| x86_64 | Android emulators and Chromebooks | [zynkup-x86_64-release.apk](release/zynkup-x86_64-release.apk) |
-| Universal | Any Android device (larger download) | [Zynkup.apk](release/Zynkup.apk) |
+Latest build: version 1.0.0, 29 November 2026. All files are in the [`release/`](release/) folder.
+
+| Architecture | Devices | Size | Download |
+| :--- | :--- | :--- | :--- |
+| ARM64-v8a (recommended) | Most modern Android phones and tablets | 28.2 MB | [zynkup-arm64-v8a-release.apk](release/zynkup-arm64-v8a-release.apk) |
+| ARMEABI-v7a | Older 32-bit Android devices | 24.7 MB | [zynkup-armeabi-v7a-release.apk](release/zynkup-armeabi-v7a-release.apk) |
+| x86_64 | Android emulators and Chromebooks | 30.8 MB | [zynkup-x86_64-release.apk](release/zynkup-x86_64-release.apk) |
+| Universal | Any Android device (larger download) | 74.1 MB | [Zynkup.apk](release/Zynkup.apk) |
 
 If you are unsure which to choose, use the universal APK. Android may ask you to allow installation from unknown sources before installing.
 
