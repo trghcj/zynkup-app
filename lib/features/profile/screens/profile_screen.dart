@@ -536,7 +536,8 @@ class _ProfileScreenState extends State<ProfileScreen>
               child: Column(
                 children: [
                   SizedBox(
-                    height: 200,
+                    // Taller banner on wide screens so it isn't a thin strip.
+                    height: _bannerHeight(context) + 50,
                     child: Stack(
                       clipBehavior: Clip.none,
                       alignment: Alignment.topCenter,
@@ -545,11 +546,11 @@ class _ProfileScreenState extends State<ProfileScreen>
                           top: 0,
                           left: 0,
                           right: 0,
-                          height: 150,
+                          height: _bannerHeight(context),
                           child: _buildBannerSection(user),
                         ),
                         Positioned(
-                          top: 104,
+                          top: _bannerHeight(context) - 46,
                           child: _buildAvatarWidget(user, level, seed, avatarType),
                         ),
                       ],
@@ -655,6 +656,8 @@ class _ProfileScreenState extends State<ProfileScreen>
   );
 }
 
+  double _bannerHeight(BuildContext context) => ZynkLayout.isCompact(context) ? 150 : 220;
+
   Widget _buildBannerSection(Map<String, dynamic> user) {
     final bannerUrl = user['banner_url'];
     final hasCustomBanner =
@@ -665,7 +668,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       children: [
         Container(
           width: double.infinity,
-          height: 150,
+          height: _bannerHeight(context),
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF161B26) : const Color(0xFFE2E8F0),
             gradient: hasCustomBanner
@@ -691,7 +694,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   imageUrl: bannerUrl.toString(),
                   fit: BoxFit.cover,
                   width: double.infinity,
-                  height: 150,
+                  height: _bannerHeight(context),
                   placeholder: (context, url) => Container(
                     color: isDark ? const Color(0xFF161B26) : const Color(0xFFE2E8F0),
                   ),
