@@ -1,3 +1,4 @@
+import 'package:zynkup/core/widgets/hover_builder.dart';
 import 'package:zynkup/features/clubs/screens/all_clubs_screen.dart';
 import 'package:zynkup/features/events/screens/past_events_screen.dart';
 import 'package:flutter/material.dart';
@@ -808,7 +809,7 @@ class _ClubsSection extends StatelessWidget {
                       );
                       if (res == true) onRefresh();
                     },
-                    child: Container(
+                    child: HoverBuilder(builder: (context, hovering) => Container(
                       // Wider on big screens so club names aren't cut off.
                       width: ZynkLayout.isCompact(context) ? 140 : 200,
                       margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -816,7 +817,7 @@ class _ClubsSection extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(ZynkRadius.lg),
-                        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                        border: Border.all(color: hovering ? ZynkColors.primary.withValues(alpha: 0.6) : Theme.of(context).colorScheme.outlineVariant),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -843,7 +844,7 @@ class _ClubsSection extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Campus Club',
+                            clubSubtitle(club),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -853,6 +854,7 @@ class _ClubsSection extends StatelessWidget {
                           ),
                         ],
                       ),
+                    ),
                     ),
                   ),
                 );

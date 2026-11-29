@@ -1,3 +1,4 @@
+import 'package:zynkup/core/widgets/hover_builder.dart';
 import 'package:zynkup/features/clubs/screens/all_clubs_screen.dart';
 // ignore_for_file: use_build_context_synchronously
 import 'package:flutter/material.dart';
@@ -37,6 +38,7 @@ class _FeedTabState extends State<FeedTab> {
   // True when the feed request failed, so we show "couldn't load" with a
   // Retry button instead of the "campus is quiet" empty state.
   bool _loadFailed = false;
+  String? _myAvatar; // shown in the "Share something" box
   List<dynamic> _posts = [];
   List<dynamic> _events = [];
   List<dynamic> _clubs = [];
@@ -79,6 +81,7 @@ class _FeedTabState extends State<FeedTab> {
     if (mounted) {
       setState(() {
         _currentUserId = int.tryParse(user?['id']?.toString() ?? '');
+        _myAvatar = user?['avatar_url']?.toString();
         _loadFailed = feedFailed;
         _posts = results[0];
         _events = results[1];
@@ -446,10 +449,13 @@ class _FeedTabState extends State<FeedTab> {
                       ),
                       child: Row(
                         children: [
-                          const CircleAvatar(
+                          CircleAvatar(
                             radius: 16,
+                            // The signed-in user's own avatar (was a fixed placeholder).
                             backgroundImage: CachedNetworkImageProvider(
-                              'https://api.dicebear.com/7.x/avataaars/png?seed=You',
+                              (_myAvatar != null && _myAvatar!.isNotEmpty)
+                                  ? _myAvatar!
+                                  : 'https://api.dicebear.com/7.x/avataaars/png?seed=You',
                             ),
                             backgroundColor: ZynkColors.darkSurface2,
                           ),
@@ -1007,13 +1013,13 @@ class _FeedTabState extends State<FeedTab> {
           ),
         );
       },
-      child: Container(
+      child: HoverBuilder(builder: (context, hovering) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+          border: Border.all(color: hovering ? ZynkColors.primary.withValues(alpha: 0.6) : Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Row(
           children: [
@@ -1023,14 +1029,14 @@ class _FeedTabState extends State<FeedTab> {
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
-                image: event['cover_url'] != null
+                image: eventThumbnail(event) != null
                     ? DecorationImage(
-                        image: CachedNetworkImageProvider(event['cover_url']),
+                        image: CachedNetworkImageProvider(eventThumbnail(event)!),
                         fit: BoxFit.cover,
                       )
                     : null,
               ),
-              child: event['cover_url'] == null
+              child: eventThumbnail(event) == null
                   ?  Icon(
                       Icons.event_rounded,
                       color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.55),
@@ -1103,6 +1109,7 @@ class _FeedTabState extends State<FeedTab> {
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -1119,13 +1126,13 @@ class _FeedTabState extends State<FeedTab> {
           ),
         );
       },
-      child: Container(
+      child: HoverBuilder(builder: (context, hovering) => Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+          border: Border.all(color: hovering ? ZynkColors.primary.withValues(alpha: 0.6) : Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Row(
           children: [
@@ -1160,7 +1167,7 @@ class _FeedTabState extends State<FeedTab> {
                   ),
                   const SizedBox(height: 4),
                    Text(
-                    'Campus Club',
+                    clubSubtitle(club),
                     style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.55), fontSize: 12),
                   ),
                 ],
@@ -1168,6 +1175,7 @@ class _FeedTabState extends State<FeedTab> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -1201,14 +1209,14 @@ class _FeedTabState extends State<FeedTab> {
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(10),
-                image: event['cover_url'] != null
+                image: eventThumbnail(event) != null
                     ? DecorationImage(
-                        image: CachedNetworkImageProvider(event['cover_url']),
+                        image: CachedNetworkImageProvider(eventThumbnail(event)!),
                         fit: BoxFit.cover,
                       )
                     : null,
               ),
-              child: event['cover_url'] == null
+              child: eventThumbnail(event) == null
                   ? Icon(
                       Icons.event_rounded,
                       color: Theme.of(context).brightness == Brightness.light
@@ -1340,7 +1348,7 @@ class _FeedTabState extends State<FeedTab> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Campus Club',
+                    clubSubtitle(club),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.55),
                       fontSize: 11,
